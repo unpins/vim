@@ -1,0 +1,23 @@
+A command copied or linked as vimdiff.exe reaches parse_command_name() as
+"vimdiff.exe", and the "diff" suffix is an exact comparison, so the name
+did not start diff mode (view, ex and rvim match by prefix and worked).
+Compare the name without ".exe" on Windows; v:progname is unchanged.
+
+--- a/src/main.c
++++ b/src/main.c
+@@ -2067,6 +2067,15 @@
+     set_vim_var_string(VV_PROGNAME, initstr, -1);
+     set_progpath((char_u *)parmp->argv[0]);
+ # endif
++#ifdef MSWIN
++    // Started as vimdiff.exe: match the name without ".exe".
++    {
++	size_t	len = STRLEN(initstr);
++
++	if (len > 4 && STRICMP(initstr + len - 4, ".exe") == 0)
++	    initstr = vim_strnsave(initstr, len - 4);
++    }
++#endif
+ 
+     if (TOLOWER_ASC(initstr[0]) == 'r')
+     {

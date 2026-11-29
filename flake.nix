@@ -121,7 +121,13 @@
       multicall = {
         # The `.exe` on the engine too, not the nixpkgs mingw-gcc cross.
         windows = true;
-        programs = [{ name = "vim"; aliases = [ "xxd" ]; }];
+        # The names nixpkgs installs; vim picks the mode from the name it runs as
+        # (view = -R, ex = -e, vimdiff = -d, rvim/rview = restricted). vi has no
+        # page of its own.
+        programs = [{
+          name = "vim";
+          aliases = [ "xxd" "ex" "view" "vimdiff" "rvim" "rview" { name = "vi"; noMan = true; } ];
+        }];
       };
       # `--version` never opens the embedded runtime, so it stays green with the
       # VFS completely unbound. This reads a runtime file through readfile() and
@@ -236,6 +242,7 @@
             ./patches/windows-vfs-stat.patch
             ./patches/windows-vfs-getfileattributes.patch
             ./patches/windows-vfs-findfirst.patch
+            ./patches/windows-command-name-exe.patch
           ];
 
           postPatch = ''
