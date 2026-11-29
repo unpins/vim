@@ -10,6 +10,9 @@
 
 ### Changed
 
+- Messages and menus are in English only, on every system. The translations
+  never worked on Linux, and on Windows they needed a `gettext` DLL the binary
+  does not have. The binary is about 2.9 MB smaller.
 - On Windows, Vim is now the **Huge** build, like Linux and macOS: `:terminal`,
   `term_start()`, `job_start()` and channels work (the terminal runs on
   ConPTY), along with the rest of the Huge feature set. It was built as

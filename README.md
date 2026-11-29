@@ -56,5 +56,5 @@ The [Releases](https://github.com/unpins/vim/releases) page has standalone binar
 
 - **Runtime tree embedded.** Vim's runtime files (syntax, ftplugin, indent, help, …) are packed into a ZIP and embedded in the binary, and `$VIMRUNTIME` points inside it; there's no companion `share/vim` directory. On Linux a file is read from memory; on macOS through a temporary file deleted as soon as it is opened; on Windows each file Vim opens is copied to the temporary folder and deleted when Vim exits.
 - **`xxd` included.** The `xxd` hex dumper ships in the same binary.
-- **Not included:** `vimtutor`, a shell script.
+- **Not included:** `vimtutor`, a shell script; translations — messages and menus are in English only.
 - **Feature set.** Every platform ships the **Huge** feature set, `:terminal` and jobs included. The scripting interpreters (Lua, Python, Ruby, Perl, Tcl) are not compiled in either way — they would tie the binary to whatever versions the machine happens to have. This is the terminal build; the graphical build is the separate [gvim](https://github.com/unpins/gvim) package.
