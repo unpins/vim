@@ -23,11 +23,15 @@ To install it onto your PATH:
 unpin install vim
 ```
 
+`unpin install vim` creates `vim`, `vi`, `ex`, `view`, `vimdiff`, `rvim`,
+`rview` and `xxd`; each name starts Vim in its mode (`view` read-only, `ex` in
+Ex mode, `vimdiff` comparing files, `rvim`/`rview` restricted).
+
 ## Man pages
 
 `vim.1` is embedded in the binary — read it with `unpin man vim`. So are the
 pages for `xxd` and for Vim's other modes (`vimdiff`, `ex`, `view`, `rvim`,
-`rview`, `evim`), which you reach with a flag: `unpin man vim vimdiff`.
+`rview`, `evim`): `unpin man vim vimdiff`.
 
 ## Build locally
 
@@ -50,6 +54,7 @@ The [Releases](https://github.com/unpins/vim/releases) page has standalone binar
 
 ## Build notes
 
-- **Runtime tree embedded.** Vim's runtime files (syntax, ftplugin, indent, help, …) are packed into a ZIP and embedded in the binary; the shared [unpin-vfs](https://github.com/unpins/unpin-vfs) core serves them from memory at runtime. There's no companion `share/vim` directory and nothing to extract on first run — `$VIMRUNTIME` points inside the binary.
-- **`xxd` included.** The `xxd` hex dumper ships in the same binary; installing Vim creates both the `vim` and `xxd` commands.
+- **Runtime tree embedded.** Vim's runtime files (syntax, ftplugin, indent, help, …) are packed into a ZIP and embedded in the binary, and `$VIMRUNTIME` points inside it; there's no companion `share/vim` directory. On Linux a file is read from memory; on macOS through a temporary file deleted as soon as it is opened; on Windows each file Vim opens is copied to the temporary folder and deleted when Vim exits.
+- **`xxd` included.** The `xxd` hex dumper ships in the same binary.
+- **Not included:** `vimtutor`, a shell script.
 - **Feature set.** Every platform ships the **Huge** feature set, `:terminal` and jobs included. The scripting interpreters (Lua, Python, Ruby, Perl, Tcl) are not compiled in either way — they would tie the binary to whatever versions the machine happens to have. This is the terminal build; the graphical build is the separate [gvim](https://github.com/unpins/gvim) package.

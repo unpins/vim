@@ -1,7 +1,7 @@
 
 # === unpin-vfs: tell the linker to pull in our pre-built objects ===
 # The objects are compiled manually in the flake's buildPhase (see flake.nix:
-# pre-make ${mingwPrefix}-gcc calls) into $(OUTDIR). All this hook does is teach
+# pre-make ${prefix}-gcc calls) into $(OUTDIR). All this hook does is teach
 # Make_ming.mak's $(TARGET): $(OBJ) link rule that they belong in the final
 # binary. vfs.o + miniz.o + unpin_zstd.o are the consolidated core (self-EOF
 # mode: the runtime ZIP rides the binary's EOF, no blob object); xxd.o is

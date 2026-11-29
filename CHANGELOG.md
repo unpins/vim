@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Added
+
+- `unpin install vim` creates `vi`, `ex`, `view`, `vimdiff`, `rvim` and `rview`
+  too, the names nixpkgs installs; each starts Vim in its mode (on Windows,
+  `vimdiff.exe` did not start diff mode before).
+
 ### Changed
 
 - On Windows, Vim is now the **Huge** build, like Linux and macOS: `:terminal`,

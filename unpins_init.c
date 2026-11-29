@@ -2,7 +2,7 @@
  *
  * Called once from main() right after mch_early_init(). The runtime tree lives
  * in the binary's single embedded metadata/runtime ZIP, appended at EOF by the
- * nix build (withRuntimeData); the unpin-vfs core (vfs.c in self-EOF mode)
+ * nix build (runtimeEmbed); the unpin-vfs core (vfs.c in self-EOF mode)
  * reads the running executable back and serves every open/stat/opendir/... whose
  * path falls under the mount root -- vim's own calls reach it because the build
  * renames their libc references to the core's shims (see flake.nix). All this
@@ -28,12 +28,12 @@
 
 /* xxd is folded into this binary as a multicall applet: its main() is compiled
  * to xxd_main (-Dmain=xxd_main, see patches/Makefile_append) and linked into
- * vim's OBJ. unpins_xxd_dispatch() runs as the very first thing in vim's main()
- * (before mch_early_init()): when argv[0]'s basename is "xxd" it hands off and
+ * vim's OBJ. unpins_xxd_dispatch() runs first in main() on Unix (before
+ * mch_early_init()), after get_cmd_argsW() on Windows: argv[0] "xxd" hands off and
  * exits with xxd's status; otherwise it returns and vim starts normally. xxd
  * touches only real paths, so vim's VFS interception falls through (is_virtual()
  * is a pure prefix/marker test and is safe to reach before unpin_vfs_init()).
- * The applet ships as an unpin alias (flake.nix withAliases): unpin execs this
+ * The alias is declared in flake.nix's multicall.programs: unpin execs this
  * binary with argv[0]="xxd" (or "xxd.exe" on Windows). */
 extern int xxd_main(int argc, char **argv);
 

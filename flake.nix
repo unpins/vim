@@ -11,7 +11,7 @@
   # Vim's runtime tree (share/vim/vim92 — syntax, ftplugin, doc, …) used to
   # ship as a companion `.tar.zst`, then as a deflate ZIP compiled in as a
   # read-only section (.incbin). It now rides the binary's SINGLE embedded
-  # metadata/runtime ZIP, appended at EOF by the nix build (withRuntimeData,
+  # metadata/runtime ZIP, appended at EOF after the build (`runtimeEmbed`,
   # next to the unpin/aliases + unpin/man entries) — the shared unpin-vfs core
   # (vfs.c + miniz.c; github:unpins/unpin-vfs) in self-EOF mode
   # (-DUNPIN_VFS_SELF) reads the running executable back and serves vim's libc
@@ -105,7 +105,8 @@
         '';
 
         # The runtime tree is now embedded — drop the on-disk copy so the
-        # install is truly single-file.
+        # install is truly single-file. nixpkgs' distro vimrc (archlinux.vim)
+        # goes with it on purpose: vim falls back to upstream's defaults.vim.
         postInstall = (old.postInstall or "") + ''
           echo "==> prune embedded-into-binary runtime tree from \$out"
           rm -rf $out/share/vim/vim*
@@ -167,13 +168,11 @@
 
       # The whole embedded container (one pack): the runtime tree (read back by
       # the VFS's self-EOF mode; the same UNMODIFIED pkgsStatic.vim source the
-      # .incbin zip used), the `xxd` alias, and the man pages (man = true harvests
-      # the base's own share/man). xxd is FOLDED into the vim binary (objects/
-      # xxd.o + argv[0] dispatch), so there's no separate xxd file to harvest —
-      # hence the explicit alias on the multicall program above (auto-harvest
-      # can't see it: nixpkgs moves the standalone xxd to its own output). unpin
-      # creates the `xxd -> vim` command at install time; the binary dispatches
-      # on argv[0].
+      # .incbin zip used), the aliases declared on the multicall program above,
+      # and the man pages from the explicit manRoot (vim's, plus xxd's from its
+      # own nixpkgs output). xxd is FOLDED into the vim binary (objects/xxd.o +
+      # argv[0] dispatch); unpin creates the `xxd -> vim` command at install
+      # time.
       # Windows grafts the runtime + man from the NATIVE vim (host-agnostic text
       # files; the cross build ships no man of its own).
       # Two dead fallbacks the binary bakes: ncurses' $out/share/terminfo (the
