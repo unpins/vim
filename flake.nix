@@ -29,6 +29,8 @@
         __vim_rt=$(ls -d ${rtSrc}/share/vim/vim* | head -1)
         cp -a "$__vim_rt/." "$__unpin_stage/"
         chmod -R u+w "$__unpin_stage"
+        # Message catalogs and translated menus: unused without gettext.
+        rm -r "$__unpin_stage/lang"
       '';
 
       # Join the man roots and drop vimtutor.1. The other eight pages describe
@@ -54,6 +56,8 @@
           ./patches/unpins-init-xxd.patch
           ./patches/makefile-unpin-objs.patch
         ];
+        # No translations: the catalog ships no locales.
+        configureFlags = (old.configureFlags or [ ]) ++ [ "--disable-nls" ];
         postPatch = (old.postPatch or "") + ''
           echo "==> inject unpin-vfs core (vfs.c + miniz.c, bound by IR rename)"
           cp ${ulib.vfsCore}/*.c ${ulib.vfsCore}/*.h src/
@@ -289,6 +293,7 @@
             make -C src -f Make_ming.mak \
               FEATURES=HUGE \
               ICONV= \
+              GETTEXT= \
               GUI=no \
               CROSS=yes \
               CROSS_COMPILE=${prefix}- \
