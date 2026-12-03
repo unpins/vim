@@ -56,7 +56,9 @@
           ./patches/unpins-init-xxd.patch
           ./patches/makefile-unpin-objs.patch
         ];
-        # No translations: the catalog ships no locales.
+        # No translations: the catalog ships no locales. Explicit: nix-lib's
+        # set-wide NLS hook reads ./configure, a stub here, and nixpkgs passes
+        # --enable-nls.
         configureFlags = (old.configureFlags or [ ]) ++ [ "--disable-nls" ];
         postPatch = (old.postPatch or "") + ''
           echo "==> inject unpin-vfs core (vfs.c + miniz.c, bound by IR rename)"
