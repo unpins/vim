@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 /* Vim startup glue for the unpin-vfs runtime.
  *
  * Called once from main() right after mch_early_init(). The runtime tree lives
