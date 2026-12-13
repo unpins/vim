@@ -59,7 +59,13 @@
         # No translations: the catalog ships no locales. Explicit: nix-lib's
         # set-wide NLS hook reads ./configure, a stub here, and nixpkgs passes
         # --enable-nls.
-        configureFlags = (old.configureFlags or [ ]) ++ [ "--disable-nls" ];
+        # Vim's license (uganda.txt II.3) asks a modified Vim to say so in
+        # `:version` and the intro screen, and II.2 to say how to reach whoever
+        # changed it.
+        configureFlags = (old.configureFlags or [ ]) ++ [
+          "--disable-nls"
+          "--with-modified-by=https://github.com/unpins/vim"
+        ];
         postPatch = (old.postPatch or "") + ''
           echo "==> inject unpin-vfs core (vfs.c + miniz.c, bound by IR rename)"
           cp ${ulib.vfsCore}/*.c ${ulib.vfsCore}/*.h src/
@@ -263,6 +269,7 @@
             # drops -DDYNAMIC_ICONV).
             cat >> src/Make_cyg_ming.mak <<'MK'
             DEFINES += -DHAVE_ICONV_H -DHAVE_ICONV
+            DEFINES += -DMODIFIED_BY=\"https://github.com/unpins/vim\"
             LIB += -liconv
             MK
           '';
